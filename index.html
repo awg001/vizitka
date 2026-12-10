@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета предзаписи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--card:#161616;--line:#262626;--ink:#f5f5f0;--mute:#9a9a9a;--y:#ffd400;--yd:#1a1700;--err:#ff6b5a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.h{font-family:Unbounded,Inter,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 10px;font-size:13px;color:var(--mute);gap:12px}
+.top b{color:var(--y);font-weight:700}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .35s ease}
+.screen{display:none;flex:1;flex-direction:column;padding:18px 0 24px;animation:in .35s ease both}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.bar i{transition:none}}
+.cover{position:relative;border-radius:18px;overflow:hidden;background:var(--bg);aspect-ratio:4/3;margin:0 -4px 22px;border:1px solid var(--line)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{display:inline-block;background:var(--y);color:#0b0b0b;font-weight:800;font-size:13px;padding:6px 12px;border-radius:4px;margin-bottom:14px}
+.hero{font-size:clamp(32px,9vw,46px);text-transform:uppercase}
+.hero .ar{color:var(--y)}
+.lead{color:#d6d6d0;margin:14px 0 18px;font-size:16px}
+.lead b{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13px;color:var(--mute);margin-bottom:24px}
+.meta div b{display:block;color:var(--ink);font-size:15px;font-weight:700}
+.sec{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--y);margin-bottom:16px}
+.sec .L{font-family:Unbounded,sans-serif;font-weight:900;font-size:22px;width:40px;height:40px;display:grid;place-items:center;border-radius:6px;background:var(--y);color:#0b0b0b}
+.sec.a .L{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.sec.a{color:var(--mute)}
+.q{font-size:clamp(22px,6.2vw,30px);margin-bottom:10px;display:block}
+.hint{color:var(--mute);font-size:14px;margin:0 0 18px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:15px 16px;outline:none;transition:border-color .15s}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--y)}
+.bad textarea,.bad input{border-color:var(--err)}
+.msg{color:var(--err);font-size:14px;min-height:22px;margin-top:8px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:15px 16px;cursor:pointer;min-height:54px}
+.opt::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #555;flex:none}
+.opt[aria-checked=true]{border-color:var(--y);background:var(--yd)}
+.opt[aria-checked=true]::before{border-color:var(--y);background:var(--y);box-shadow:inset 0 0 0 3px var(--yd)}
+.nav{margin-top:auto;padding-top:22px;display:flex;gap:10px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:800;font-size:17px;min-height:56px;border-radius:12px;border:0;cursor:pointer;background:var(--y);color:#0b0b0b;text-decoration:none;padding:0 18px}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{flex:0 0 56px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);padding:0}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.done{justify-content:center}
+.big{font-size:clamp(34px,10vw,52px)}
+.big span{color:var(--y)}
+.tg{margin-top:26px;flex:none}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><span>Наставничество · <b>Увайсал Карни</b></span><span id="cnt"></span></div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+
+  <form id="f" novalidate>
+    <section class="screen on" data-step="0">
+      <div class="cover" aria-hidden="true">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+          <polygon points="250,0 400,0 400,300 300,300" fill="#ffd400"/>
+          <polygon points="222,0 238,0 286,300 270,300" fill="#ffd400"/>
+          <text x="34" y="170" font-family="Unbounded,Inter,sans-serif" font-weight="900" font-size="150" fill="none" stroke="#3a3a3a" stroke-width="2">А</text>
+          <text x="300" y="275" font-family="Unbounded,Inter,sans-serif" font-weight="900" font-size="120" fill="#0b0b0b">Б</text>
+        </svg>
+      </div>
+      <span class="tag">Предзапись на наставничество</span>
+      <h1 class="h hero">Точка А<br><span class="ar">→</span> Точка Б</h1>
+      <p class="lead">Ответьте на <b>10 коротких вопросов</b> о том, где вы сейчас и куда хотите прийти в SMM и продвижении в Instagram. После анкеты откроется закрытый <b>Telegram-канал</b>.</p>
+      <div class="meta">
+        <div>Наставник<b>Увайсал Карни</b></div>
+        <div>Время<b>2–3 минуты</b></div>
+      </div>
+      <div class="nav"><button type="button" class="btn" data-next>Начать →</button></div>
+    </section>
+    <div id="qs"></div>
+
+    <section class="screen done" data-step="end">
+      <span class="tag" style="align-self:flex-start">Анкета принята</span>
+      <h2 class="h big">Вы в списке <span>предзаписи</span></h2>
+      <p class="lead">Сейчас откроется Telegram-канал. Подпишитесь, чтобы не пропустить старт и детали наставничества.</p>
+      <a class="btn tg" id="tg" href="https://t.me/+OybKh_XvOyA4YmEy" rel="noopener">Перейти в Telegram →</a>
+      <p class="small" id="auto"></p>
+    </section>
+  </form>
+</div>
+
+<script>
+{
+const CONFIG = {
+  TELEGRAM_URL: 'https://t.me/+OybKh_XvOyA4YmEy',
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbzFfySLwAozGBfBYuHWXwEfHcKwVE80THSvdoE1WkgiSDgbJgmd7SOzcCH5xM-OgqNIOg/exec',
+  REDIRECT_DELAY_MS: 1200
+};
+const Q = [
+  {id:'name',  sec:'A', q:'Как вас зовут и из какого вы города?', ph:'Например: Амина, Грозный', type:'text'},
+  {id:'job',   sec:'A', q:'Чем вы занимаетесь?', ph:'Расскажите в двух словах', type:'area'},
+  {id:'serv',  sec:'A', q:'Какие услуги вы предлагаете?', hint:'Перечислите все.', ph:'Рилсы под ключ, съёмка, ведение аккаунта…', type:'area'},
+  {id:'inc',   sec:'A', q:'Сколько вы зарабатываете в месяц?', hint:'Укажите точную сумму.', ph:'Например: 60 000 ₽', type:'text'},
+  {id:'team',  sec:'A', q:'Есть ли у вас команда?', hint:'Если да, кто в неё входит?', ph:'Нет / Оператор и монтажёр…', type:'area'},
+  {id:'online',sec:'A', q:'Работаете ли вы онлайн?', type:'choice', opts:['Да, полностью онлайн','Частично','Нет, только офлайн']},
+  {id:'goal',  sec:'B', q:'Какого заработка в месяц вы хотите достигнуть?', hint:'Укажите точную сумму.', ph:'Например: 200 000 ₽', type:'text'},
+  {id:'more',  sec:'B', q:'Какие услуги вы могли бы предлагать ещё?', ph:'Оформление шапки профиля, таргет…', type:'area'},
+  {id:'hire',  sec:'B', q:'Кого вы могли бы взять в команду?', ph:'Монтажёр, оператор, сторисмейкер…', type:'area'},
+  {id:'contact',sec:'C', q:'Как с вами связаться?', hint:'Ник в Telegram или номер телефона, чтобы мы написали вам о старте.', ph:'@username или +7…', type:'text'}
+];
+const SEC = {A:['А','Точка А · где вы сейчас','a'], B:['Б','Точка Б · куда хотите прийти',''], C:['✓','Последний шаг','']};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.getElementById('qs').innerHTML = Q.map((x,i) => {
+  const s = SEC[x.sec];
+  let field;
+  if (x.type === 'area') field = `<textarea id="${x.id}" name="${x.id}" placeholder="${esc(x.ph)}" maxlength="1500"></textarea>`;
+  else if (x.type === 'choice') field = `<div class="opts" role="radiogroup" id="${x.id}">${x.opts.map(o=>`<button type="button" class="opt" role="radio" aria-checked="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  else field = `<input id="${x.id}" name="${x.id}" type="text" autocomplete="${x.id==='contact'?'tel':'off'}" placeholder="${esc(x.ph)}" maxlength="300" enterkeyhint="next">`;
+  return `<section class="screen" data-step="${i+1}">
+    <div class="sec ${s[2]}"><span class="L">${s[0]}</span>${s[1]}</div>
+    <label class="h q" for="${x.id}">${esc(x.q)}</label>
+    <p class="hint">${x.hint?esc(x.hint):''}</p>
+    <div class="fld">${field}<div class="msg" aria-live="polite"></div></div>
+    <div class="nav"><button type="button" class="btn ghost" data-back aria-label="Назад">←</button>
+    <button type="button" class="btn" data-next>${i===Q.length-1?'Отправить анкету':'Дальше →'}</button></div>
+  </section>`;
+}).join('');
+
+const screens = [...document.querySelectorAll('.screen')];
+const total = Q.length;
+let cur = 0;
+const KEY = 'uk-anketa-steps';
+let draft = {};
+try { draft = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(draft)); } catch(e) {} };
+
+Q.forEach(x => {
+  const v = draft[x.id]; if (!v) return;
+  if (x.type === 'choice') document.querySelectorAll(`#${x.id} .opt`).forEach(b => b.setAttribute('aria-checked', b.dataset.v === v));
+  else document.getElementById(x.id).value = v;
+});
+
+function show(n){
+  screens[cur].classList.remove('on');
+  cur = n;
+  const s = screens[cur]; s.classList.add('on');
+  document.getElementById('prog').style.width = (s.dataset.step==='end'?100:Math.min(cur,total)/total*100) + '%';
+  document.getElementById('cnt').textContent = (cur>0 && cur<=total) ? `${cur} / ${total}` : '';
+  window.scrollTo(0,0);
+  const inp = s.querySelector('textarea,input');
+  if (inp && matchMedia('(hover:hover)').matches) inp.focus({preventScroll:true});
+}
+function val(x){
+  if (x.type==='choice'){ const b=document.querySelector(`#${x.id} .opt[aria-checked=true]`); return b?b.dataset.v:''; }
+  return document.getElementById(x.id).value.trim();
+}
+function check(i){
+  const x = Q[i-1]; if (!x) return true;
+  const v = val(x), fld = screens[i].querySelector('.fld'), m = fld.querySelector('.msg');
+  if (!v){ fld.classList.add('bad'); m.textContent = x.type==='choice'?'Выберите вариант':'Заполните, пожалуйста, это поле'; return false; }
+  fld.classList.remove('bad'); m.textContent=''; draft[x.id]=v; save(); return true;
+}
+
+const form = document.getElementById('f');
+form.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.classList.contains('opt')){
+    t.parentNode.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-checked', b===t));
+    check(cur); setTimeout(()=>show(cur+1), 180); return;
+  }
+  if (t.hasAttribute('data-back')) { show(cur-1); return; }
+  if (t.hasAttribute('data-next')) {
+    if (!check(cur)) return;
+    if (cur === total) submit(t); else show(cur+1);
+  }
+});
+form.addEventListener('submit', e => e.preventDefault());
+form.addEventListener('input', e => {
+  const fld = e.target.closest('.fld'); if (fld){ fld.classList.remove('bad'); fld.querySelector('.msg').textContent=''; }
+  if (e.target.id) { draft[e.target.id] = e.target.value; save(); }
+});
+form.addEventListener('keydown', e => {
+  if (e.key==='Enter' && e.target.tagName==='INPUT'){ e.preventDefault(); screens[cur].querySelector('[data-next]').click(); }
+});
+
+function finish(){
+  try { localStorage.removeItem(KEY); } catch(e) {}
+  show(screens.length-1);
+  document.getElementById('auto').textContent = 'Если Telegram не открылся сам, нажмите на кнопку.';
+  setTimeout(() => { try { location.href = CONFIG.TELEGRAM_URL; } catch(e) {} }, CONFIG.REDIRECT_DELAY_MS);
+}
+function submit(btn){
+  btn.disabled = true; btn.textContent = 'Отправляем…';
+  const p = new URLSearchParams(location.search);
+  const data = { src: p.get('src') || p.get('utm_source') || '' };
+  Q.forEach(x => data[x.id] = val(x));
+  const m = screens[cur].querySelector('.msg');
+  const fail = () => { btn.disabled = false; btn.textContent = 'Отправить анкету'; m.textContent = 'Не получилось отправить. Проверьте интернет и нажмите ещё раз.'; };
+  fetch(CONFIG.ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data) })
+    .then(finish, fail);
+}
+show(0);
+}
+</script>
+</body>
+</html>
